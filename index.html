@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamer Gradient Square</title>
+    <style>
+        /* Define custom properties for smooth OKLCH color transitions */
+        @property --color1 {
+            syntax: "<color>";
+            inherits: false;
+            initial-value: oklch(0.7 0.25 330);
+        }
+        @property --color2 {
+            syntax: "<color>";
+            inherits: false;
+            initial-value: oklch(0.7 0.25 270);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: transparent; /* Transparent for OBS overlay */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .gradient-box {
+            width: 700px;
+            height: 1200px;
+            border-radius: 20px;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .gradient-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, var(--color1), var(--color2));
+            animation: 
+                rotate 3s linear infinite,
+                colorShift 6s linear infinite;
+            transform-origin: center center;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes colorShift {
+            0% {
+                --color1: oklch(0.7 0.25 330); /* Vibrant pink */
+                --color2: oklch(0.7 0.25 270); /* Vibrant purple */
+            }
+            25% {
+                --color1: oklch(0.7 0.25 350); /* Bright magenta-pink */
+                --color2: oklch(0.7 0.25 290); /* Deep purple */
+            }
+            50% {
+                --color1: oklch(0.7 0.25 340); /* Soft pink */
+                --color2: oklch(0.7 0.25 280); /* Rich purple */
+            }
+            75% {
+                --color1: oklch(0.7 0.25 360); /* Hot pink */
+                --color2: oklch(0.7 0.25 300); /* Vibrant magenta-purple */
+            }
+            100% {
+                --color1: oklch(0.7 0.25 330); /* Vibrant pink */
+                --color2: oklch(0.7 0.25 270); /* Vibrant purple */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-box"></div>
+</body>
+</html>
